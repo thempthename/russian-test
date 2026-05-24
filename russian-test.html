@@ -1,0 +1,2833 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тест по русскому языку</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: rgba(255, 255, 255, 0.9);
+        --card: rgba(255, 255, 255, 0.95);
+        --card-border: rgba(91, 110, 245, 0.12);
+        --glass: rgba(255, 255, 255, 0.7);
+
+        --accent: #4f63ff;
+        --accent2: #9d5cff;
+        --rose: #ff5d73;
+        --gold: #d9a441;
+        --teal: #37a9b8;
+        --green: #57b36a;
+
+        --text: #1d2433;
+        --text2: #4f566b;
+        --muted: #7a8194;
+
+        --border: rgba(91, 110, 245, 0.12);
+
+        --correct: #57b36a;
+        --correct-bg: rgba(87, 179, 106, 0.12);
+
+        --wrong: #ff5d73;
+        --wrong-bg: rgba(255, 93, 115, 0.12);
+
+        --font-head: "Cormorant Garamond", serif;
+        --font-body: "Outfit", sans-serif;
+
+        --r: 14px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font-body);
+        background:
+          radial-gradient(
+            circle at top left,
+            rgb(255, 255, 255),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(255, 255, 255),
+            transparent 35%
+          ),
+          #f5f7fb;
+        color: var(--text);
+        min-height: 100vh;
+        padding-bottom: 160px;
+        line-height: 1.65;
+        font-size: 15px;
+        overflow-x: hidden;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      header {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(91, 110, 245, 0.08);
+        padding: 22px 20px 0;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 6px 30px rgba(0, 0, 0, 0.04);
+      }
+      .q-card {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(91, 110, 245, 0.08);
+        border-radius: var(--r);
+        padding: 26px 28px;
+        margin: 16px auto 0;
+        max-width: 860px;
+        width: calc(100% - 32px);
+        box-shadow: 0 10px 40px rgba(30, 40, 90, 0.06);
+        backdrop-filter: blur(10px);
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s,
+          transform 0.25s;
+      }
+      .q-card:hover {
+        border-color: rgba(91, 110, 245, 0.18);
+        transform: translateY(-2px);
+        box-shadow:
+          0 18px 50px rgba(30, 40, 90, 0.08),
+          0 0 0 1px rgba(91, 110, 245, 0.05);
+      }
+      .check-btn {
+        padding: 10px 22px;
+        background: linear-gradient(135deg, #4f63ff, #9d5cff);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 10px 24px rgba(79, 99, 255, 0.22);
+        letter-spacing: 0.02em;
+      }
+
+      .check-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(79, 99, 255, 0.28);
+      }
+
+      .check-btn.btn-write {
+        background: linear-gradient(135deg, #ff5d73, #ff8a65);
+        box-shadow: 0 10px 24px rgba(255, 93, 115, 0.2);
+      }
+
+      .check-btn.btn-large {
+        padding: 16px 44px;
+        font-size: 1rem;
+        border-radius: 14px;
+      }
+      .reset-btn {
+        font-size: 0.82rem;
+        color: #ff5d73;
+        background: white;
+        border: 1px solid rgba(255, 93, 115, 0.2);
+        border-radius: 8px;
+        cursor: pointer;
+        padding: 8px 14px;
+        font-family: var(--font-body);
+        font-weight: 500;
+        transition: 0.25s;
+      }
+
+      .reset-btn:hover {
+        background: rgba(255, 93, 115, 0.08);
+      }
+      .word-chip {
+        background: white;
+        border: 1px solid rgba(91, 110, 245, 0.14);
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-weight: 500;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: all 0.18s;
+        user-select: none;
+        color: var(--text2);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+      }
+
+      .word-chip:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .write-area {
+        width: 100%;
+        border: 1px solid rgba(91, 110, 245, 0.12);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-family: var(--font-body);
+        font-size: 15px;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--text);
+        resize: vertical;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+      }
+
+      .write-area:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px rgba(91, 110, 245, 0.08);
+      }
+      .final-card {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(91, 110, 245, 0.08);
+        border-radius: 24px;
+        padding: 44px 40px;
+        text-align: center;
+        box-shadow: 0 20px 70px rgba(30, 40, 90, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+      #bg-canvas {
+        opacity: 0.35;
+        filter: blur(0.3px);
+      }
+      /* ── 3D WebGL Canvas ── */
+      #bg-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        width: 100%;
+        height: 100%;
+      }
+
+      header,
+      main,
+      .submit-wrap,
+      #final-section,
+      #showreel-hero {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* ══════════ HERO SECTION ══════════ */
+      #showreel-hero {
+        min-height: 50vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 24px;
+        position: relative;
+        background: rgba(4, 6, 14, 0.92);
+      }
+      .hero-eyebrow {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 20px;
+        opacity: 0;
+        animation: fadeUp 0.8s 0.3s ease forwards;
+      }
+      .hero-name {
+        font-family: var(--font-head);
+        font-size: clamp(3.5rem, 9vw, 8rem);
+        font-weight: 700;
+        line-height: 0.92;
+        color: #fff;
+        margin-bottom: 16px;
+        opacity: 0;
+        animation: fadeUp 0.9s 0.5s ease forwards;
+      }
+      .hero-name span {
+        background: linear-gradient(135deg, #5b6ef5, #c678dd, #e06c75);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-subtitle {
+        font-size: 1.05rem;
+        font-weight: 300;
+        color: var(--text2);
+        margin-bottom: 50px;
+        letter-spacing: 0.06em;
+        opacity: 0;
+        animation: fadeUp 0.9s 0.7s ease forwards;
+      }
+
+      .reel-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        background: transparent;
+        border: 1.5px solid rgba(91, 110, 245, 0.5);
+        border-radius: 99px;
+        padding: 16px 36px;
+        color: #fff;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        animation: fadeUp 1s 0.9s ease forwards;
+      }
+      .reel-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(91, 110, 245, 0.15),
+          rgba(198, 120, 221, 0.15)
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .reel-btn:hover {
+        border-color: rgba(91, 110, 245, 0.9);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 40px rgba(91, 110, 245, 0.3);
+      }
+      .reel-btn:hover::before {
+        opacity: 1;
+      }
+      .play-icon {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 0 20px rgba(91, 110, 245, 0.5);
+        animation: pulse 2s infinite;
+      }
+      .play-icon svg {
+        width: 14px;
+        height: 14px;
+        fill: #fff;
+        margin-left: 3px;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(91, 110, 245, 0.5);
+        }
+        50% {
+          box-shadow:
+            0 0 35px rgba(91, 110, 245, 0.8),
+            0 0 60px rgba(198, 120, 221, 0.3);
+        }
+      }
+
+      .scroll-cue {
+        position: absolute;
+        bottom: 36px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        opacity: 0;
+        animation: fadeIn 1.2s 1.4s ease forwards;
+      }
+      .scroll-cue-line {
+        width: 1px;
+        height: 48px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--accent),
+          transparent
+        );
+        animation: scrollLine 1.8s 1.4s ease-in-out infinite;
+      }
+      @keyframes scrollLine {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scaleY(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1.3);
+        }
+      }
+
+      /* ══════════ SHOWREEL MODAL ══════════ */
+      #modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(4, 6, 14, 0.97);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 24px;
+        backdrop-filter: blur(20px);
+        animation: none;
+      }
+      #modal-overlay.open {
+        display: flex;
+        animation: modalIn 0.4s ease;
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-inner {
+        width: 100%;
+        max-width: 920px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .modal-title {
+        font-family: var(--font-head);
+        font-size: 1.8rem;
+        color: #fff;
+        letter-spacing: 0.02em;
+      }
+      .modal-close {
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.2rem;
+        transition: all 0.2s;
+        flex-shrink: 0;
+      }
+      .modal-close:hover {
+        background: rgba(224, 108, 117, 0.3);
+        border-color: var(--rose);
+      }
+
+      .video-wrap {
+        position: relative;
+        padding-bottom: 56.25%;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+      }
+      .video-wrap iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .projects-list {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+      }
+      .project-tag {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 0.82rem;
+        color: var(--text2);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+      .project-tag:hover {
+        background: rgba(91, 110, 245, 0.1);
+        border-color: rgba(91, 110, 245, 0.3);
+        color: #fff;
+      }
+      .project-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ══════════ HEADER ══════════ */
+      header {
+        background: rgba(6, 9, 18, 0.92);
+        backdrop-filter: blur(24px);
+        border-bottom: 1px solid var(--border);
+        padding: 22px 20px 0;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow:
+          0 1px 0 rgba(91, 110, 245, 0.1),
+          0 4px 30px rgba(0, 0, 0, 0.5);
+      }
+      header h1 {
+        font-family: var(--font-head);
+        font-size: clamp(1.4rem, 3.5vw, 2rem);
+        color: #fff;
+        margin-bottom: 4px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      header p {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 300;
+        letter-spacing: 0.05em;
+        margin-bottom: 14px;
+      }
+
+      .score-row {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .score-pill {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(91, 110, 245, 0.2);
+        padding: 6px 16px;
+        border-radius: 99px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text2);
+      }
+      .score-pill span {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--accent);
+      }
+      .score-pill.rose span {
+        color: var(--rose);
+      }
+      .score-pill.rose {
+        border-color: rgba(224, 108, 117, 0.2);
+      }
+
+      #prog-wrap {
+        max-width: 600px;
+        margin: 0 auto;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      #prog-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent2),
+          var(--rose)
+        );
+        background-size: 200% 100%;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: shimmer 3s linear infinite;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 200% 0%;
+        }
+      }
+
+      .app-nav {
+        display: flex;
+        justify-content: center;
+        max-width: 480px;
+        margin: 0 auto;
+        gap: 0;
+      }
+      .nav-tab {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+        font-weight: 500;
+        padding: 12px 16px;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.25s;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        letter-spacing: 0.04em;
+      }
+      .nav-tab:hover {
+        color: var(--text);
+      }
+      .nav-tab.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+      .nav-tab#tab-writing.active {
+        color: var(--rose);
+        border-bottom-color: var(--rose);
+      }
+
+      /* ══════════ PAGE VIEWS ══════════ */
+      .page-view {
+        display: none;
+        animation: pageFadeIn 0.4s ease forwards;
+      }
+      .page-view.active {
+        display: block;
+      }
+      @keyframes pageFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ══════════ SECTION HEADER ══════════ */
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 48px auto 6px;
+        max-width: 860px;
+        padding: 0 20px;
+      }
+      .section-header h2 {
+        font-family: var(--font-head);
+        font-size: 1.15rem;
+        color: red;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+      .section-header .line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          rgba(91, 110, 245, 0.4),
+          transparent
+        );
+      }
+
+      /* ══════════ CARDS ══════════ */
+      .q-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--r);
+        padding: 26px 28px;
+        margin: 16px auto 0;
+        max-width: 860px;
+        width: calc(100% - 32px);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(12px);
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .q-card:hover {
+        border-color: rgba(91, 110, 245, 0.35);
+        box-shadow:
+          0 8px 40px rgba(0, 0, 0, 0.5),
+          0 0 0 1px rgba(91, 110, 245, 0.1);
+      }
+      .q-num {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        background: rgba(91, 110, 245, 0.12);
+        padding: 3px 10px;
+        border-radius: 99px;
+        margin-bottom: 12px;
+        border: 1px solid rgba(91, 110, 245, 0.2);
+      }
+      .q-text {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 16px;
+        line-height: 1.7;
+      }
+
+      /* WORD BANK */
+      .word-bank {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 14px;
+        background: rgba(91, 110, 245, 0.05);
+        border-radius: 10px;
+        border: 1px dashed rgba(91, 110, 245, 0.25);
+        margin-bottom: 16px;
+      }
+      .word-chip {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(91, 110, 245, 0.3);
+        border-radius: 7px;
+        padding: 4px 12px;
+        font-weight: 500;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: all 0.18s;
+        user-select: none;
+        color: var(--text2);
+      }
+      .word-chip:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(91, 110, 245, 0.35);
+      }
+      .word-chip.used {
+        opacity: 0.25;
+        pointer-events: none;
+      }
+      .word-chip.selected {
+        border-color: var(--accent);
+        background: rgba(91, 110, 245, 0.2);
+        color: var(--accent);
+      }
+
+      .sentence-wrap {
+        font-size: 1rem;
+        line-height: 2.8;
+        color: var(--text);
+      }
+      .fill-slot {
+        display: inline-block;
+        min-width: 100px;
+        border-bottom: 2px dashed rgba(91, 110, 245, 0.5);
+        padding: 2px 8px;
+        margin: 0 4px;
+        text-align: center;
+        color: var(--accent);
+        cursor: pointer;
+        background: rgba(91, 110, 245, 0.08);
+        border-radius: 5px 5px 0 0;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.18s;
+      }
+      .fill-slot:hover {
+        background: rgba(91, 110, 245, 0.15);
+      }
+      .fill-slot.filled {
+        border-bottom: 2px solid var(--accent);
+      }
+      .fill-slot.correct-slot {
+        background: var(--correct-bg);
+        border-color: var(--correct);
+        color: var(--correct);
+      }
+      .fill-slot.wrong-slot {
+        background: var(--wrong-bg);
+        border-color: var(--wrong);
+        color: var(--wrong);
+      }
+
+      /* MCQ */
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid rgba(91, 110, 245, 0.15);
+        border-radius: 10px;
+        padding: 12px 16px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 400;
+        background: rgba(255, 255, 255, 0.03);
+        transition: all 0.2s;
+        color: var(--text);
+      }
+      .opt:hover:not(.locked) {
+        border-color: rgba(91, 110, 245, 0.5);
+        background: rgba(91, 110, 245, 0.08);
+        transform: translateX(4px);
+      }
+      .opt-letter {
+        font-family: var(--font-head);
+        color: var(--accent);
+        background: rgba(91, 110, 245, 0.12);
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .opt.correct-opt {
+        border-color: var(--correct);
+        background: var(--correct-bg);
+      }
+      .opt.correct-opt .opt-letter {
+        color: var(--correct);
+        background: rgba(152, 195, 121, 0.15);
+      }
+      .opt.wrong-opt {
+        border-color: var(--wrong);
+        background: var(--wrong-bg);
+        opacity: 0.7;
+      }
+      .opt.locked {
+        cursor: default;
+      }
+
+      /* TEXTAREA */
+      .write-area {
+        width: 100%;
+        border: 1px solid rgba(91, 110, 245, 0.25);
+        border-radius: 10px;
+        padding: 13px 15px;
+        font-family: var(--font-body);
+        font-size: 15px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        resize: vertical;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .write-area.small {
+        min-height: 80px;
+      }
+      .write-area.large {
+        min-height: 200px;
+      }
+      .write-area:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(91, 110, 245, 0.1);
+      }
+      .write-area::placeholder {
+        color: var(--muted);
+      }
+      .write-hint {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+
+      /* BUTTONS */
+      .btn-group {
+        display: flex;
+        gap: 9px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .check-btn {
+        padding: 9px 20px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(91, 110, 245, 0.3);
+        letter-spacing: 0.02em;
+      }
+      .check-btn:hover {
+        background: #4a5de0;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 22px rgba(91, 110, 245, 0.4);
+      }
+      .check-btn.btn-write {
+        background: var(--rose);
+        box-shadow: 0 4px 16px rgba(224, 108, 117, 0.3);
+      }
+      .check-btn.btn-write:hover {
+        background: #d05560;
+        box-shadow: 0 6px 22px rgba(224, 108, 117, 0.4);
+      }
+      .check-btn.btn-large {
+        padding: 15px 44px;
+        font-size: 1rem;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        box-shadow: 0 8px 28px rgba(91, 110, 245, 0.3);
+      }
+      .check-btn.btn-large:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 36px rgba(91, 110, 245, 0.4);
+      }
+      .reset-btn {
+        font-size: 0.82rem;
+        color: var(--rose);
+        background: none;
+        border: 1px solid rgba(224, 108, 117, 0.25);
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 7px 13px;
+        font-family: var(--font-body);
+        font-weight: 500;
+        transition: 0.2s;
+      }
+      .reset-btn:hover {
+        background: rgba(224, 108, 117, 0.1);
+      }
+
+      /* EXPLANATION */
+      .explanation {
+        display: none;
+        margin-top: 14px;
+        padding: 12px 16px;
+        border-left: 3px solid rgba(91, 110, 245, 0.6);
+        background: rgba(91, 110, 245, 0.07);
+        border-radius: 0 8px 8px 0;
+        font-size: 0.88rem;
+        color: var(--text2);
+      }
+      .explanation.show {
+        display: block;
+        animation: slideDown 0.3s ease;
+      }
+      .expl-label {
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 5px;
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* FEEDBACK */
+      .feedback-box {
+        margin-top: 12px;
+        padding: 12px 15px;
+        border-radius: 9px;
+        font-size: 0.88rem;
+        display: none;
+        border-left: 3px solid transparent;
+      }
+
+      /* SUBMIT / FINAL */
+      .submit-wrap {
+        text-align: center;
+        margin-top: 60px;
+        padding: 20px;
+      }
+      #final-section {
+        display: none;
+        max-width: 860px;
+        margin: 60px auto 0;
+        padding: 0 20px;
+      }
+      #final-section.show {
+        display: block;
+        animation: zoomIn 0.5s ease;
+      }
+      .final-card {
+        background: rgba(14, 18, 34, 0.95);
+        border: 1px solid rgba(91, 110, 245, 0.25);
+        border-radius: 20px;
+        padding: 44px 40px;
+        text-align: center;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+        position: relative;
+        overflow: hidden;
+      }
+      .final-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent2),
+          var(--rose)
+        );
+      }
+      .final-grid {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        margin: 32px 0;
+        flex-wrap: wrap;
+      }
+      .final-stat h3 {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 400;
+        margin-bottom: 6px;
+        letter-spacing: 0.06em;
+      }
+      .final-stat .stat-num {
+        font-family: var(--font-head);
+        font-size: 3.8rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .stat-num.violet {
+        color: var(--accent);
+      }
+      .stat-num.rose {
+        color: var(--rose);
+      }
+      .final-msg {
+        font-size: 0.95rem;
+        color: var(--text2);
+        margin-bottom: 28px;
+        line-height: 1.7;
+      }
+      @keyframes zoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.93);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .q-card {
+          padding: 16px 13px;
+          width: calc(100% - 20px);
+        }
+        .final-card {
+          padding: 28px 18px;
+        }
+        .final-stat .stat-num {
+          font-size: 2.6rem;
+        }
+        .check-btn.btn-large {
+          width: 90%;
+        }
+        header h1 {
+          font-size: 1.3rem;
+        }
+        .hero-name {
+          font-size: 3.2rem;
+        }
+        .projects-list {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ══════ SHOWREEL HERO ══════ -->
+    <section id="showreel-hero">
+      <div class="hero-eyebrow">· Русский язык ·</div>
+      <h1 class="hero-name">Тест по<br /><span>Русскому</span></h1>
+      <p class="hero-subtitle">
+        120 вопросов · Грамматика · Падежи · Спряжения · Письмо
+      </p>
+
+      <div class="scroll-cue">
+        <div class="scroll-cue-line"></div>
+        <span>Перейти к тесту</span>
+      </div>
+    </section>
+
+    <!-- ══════ SHOWREEL MODAL ══════ -->
+    <div id="modal-overlay" onclick="handleOverlayClick(event)">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div class="modal-title">Showreel 2024</div>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="video-wrap">
+          <iframe
+            id="yt-frame"
+            src=""
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+            title="Showreel"
+          ></iframe>
+        </div>
+        <div class="projects-list">
+          <div class="project-tag">
+            <span class="project-dot" style="background: #5b6ef5"></span>Падежи
+            и склонения
+          </div>
+          <div class="project-tag">
+            <span class="project-dot" style="background: #c678dd"></span
+            >Спряжения глаголов
+          </div>
+          <div class="project-tag">
+            <span class="project-dot" style="background: #e06c75"></span
+            >Согласование прилагательных
+          </div>
+          <div class="project-tag">
+            <span class="project-dot" style="background: #e5c07b"></span
+            >Продолжение предложений
+          </div>
+          <div class="project-tag">
+            <span class="project-dot" style="background: #98c379"></span>Эссе с
+            ИИ-проверкой
+          </div>
+          <div class="project-tag">
+            <span class="project-dot" style="background: #56b6c2"></span
+            >Интерактивный разбор
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ HEADER ══════ -->
+    <header>
+      <h1>Тест по русскому языку</h1>
+      <p>120 вопросов · Грамматика · Письмо · Умная проверка текста</p>
+      <div class="score-row">
+        <div class="score-pill">
+          ✦ Тесты: <span id="test-score">0</span>&thinsp;/ 80
+        </div>
+        <div class="score-pill rose">
+          ✧ Письмо: <span id="write-score">0</span>&thinsp;/ 40
+        </div>
+      </div>
+      <nav class="app-nav">
+        <a href="#tests" class="nav-tab active" id="tab-tests">📝 Грамматика</a>
+        <a href="#writing" class="nav-tab" id="tab-writing"
+          >✍️ Письменная часть</a
+        >
+      </nav>
+      <div id="prog-wrap"><div id="prog-bar"></div></div>
+    </header>
+
+    <main id="app-root">
+      <div id="page-tests" class="page-view active"></div>
+      <div id="page-writing" class="page-view"></div>
+    </main>
+
+    <div class="submit-wrap">
+      <button class="check-btn btn-large" onclick="submitAll()">
+        ✦ Завершить тест и посмотреть результат
+      </button>
+    </div>
+
+    <div id="final-section">
+      <div class="final-card">
+        <h2
+          style="
+            font-family: var(--font-head);
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 700;
+          "
+        >
+          🎓 Итоговый результат
+        </h2>
+        <div class="final-grid">
+          <div class="final-stat">
+            <h3>ГРАММАТИКА (ТЕСТЫ)</h3>
+            <div class="stat-num violet">
+              <span id="final-test-score">0</span
+              ><span style="font-size: 1.8rem; opacity: 0.4">/80</span>
+            </div>
+          </div>
+          <div class="final-stat">
+            <h3>ПИСЬМО</h3>
+            <div class="stat-num rose">
+              <span id="final-write-score">0</span
+              ><span style="font-size: 1.8rem; opacity: 0.4">/40</span>
+            </div>
+          </div>
+        </div>
+        <p class="final-msg" id="final-msg"></p>
+        <button class="check-btn" onclick="location.reload()">
+          ↺ Пройти заново
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // ════════════ 3D WebGL BACKGROUND ════════════
+      (function () {
+        const canvas = document.getElementById("bg-canvas");
+        const gl =
+          canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+        if (!gl) {
+          fallbackStars(canvas);
+          return;
+        }
+
+        let W, H;
+        function resize() {
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+          gl.viewport(0, 0, W, H);
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const vsSource = `
+    attribute vec2 a_pos;
+    attribute float a_size;
+    attribute float a_phase;
+    uniform float u_time;
+    void main(){
+      float pulse = 0.5 + 0.5*sin(u_time*0.8 + a_phase);
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+      gl_PointSize = a_size * (0.7 + 0.6*pulse);
+    }
+  `;
+        const fsSource = `
+    precision mediump float;
+    uniform vec3 u_color1;
+    uniform vec3 u_color2;
+    uniform float u_time;
+    void main(){
+      vec2 coord = gl_PointCoord - 0.5;
+      float d = length(coord);
+      if(d > 0.5) discard;
+      float alpha = 1.0 - smoothstep(0.2, 0.5, d);
+      float t = fract(u_time * 0.05);
+      vec3 col = mix(u_color1, u_color2, t);
+      gl_FragColor = vec4(col, alpha * 0.85);
+    }
+  `;
+
+        function compileShader(src, type) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        }
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compileShader(vsSource, gl.VERTEX_SHADER));
+        gl.attachShader(prog, compileShader(fsSource, gl.FRAGMENT_SHADER));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const N = 200;
+        const positions = new Float32Array(N * 2);
+        const sizes = new Float32Array(N);
+        const phases = new Float32Array(N);
+        for (let i = 0; i < N; i++) {
+          positions[i * 2] = Math.random() * 2 - 1;
+          positions[i * 2 + 1] = Math.random() * 2 - 1;
+          sizes[i] = Math.random() * 3 + 1;
+          phases[i] = Math.random() * Math.PI * 2;
+        }
+
+        const posBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+        const sizeBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, sizes, gl.STATIC_DRAW);
+
+        const phaseBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, phaseBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, phases, gl.STATIC_DRAW);
+
+        const aPOS = gl.getAttribLocation(prog, "a_pos");
+        const aSIZE = gl.getAttribLocation(prog, "a_size");
+        const aPHASE = gl.getAttribLocation(prog, "a_phase");
+        const uTIME = gl.getUniformLocation(prog, "u_time");
+        const uC1 = gl.getUniformLocation(prog, "u_color1");
+        const uC2 = gl.getUniformLocation(prog, "u_color2");
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+        // Nebula mesh (moving gradient overlay via 2D canvas)
+        const c2 = document.createElement("canvas");
+        c2.style.cssText =
+          "position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55";
+        document.body.insertBefore(c2, document.body.firstChild);
+        const ctx2 = c2.getContext("2d");
+
+        function drawNebula(t) {
+          c2.width = window.innerWidth;
+          c2.height = window.innerHeight;
+          ctx2.clearRect(0, 0, c2.width, c2.height);
+          const cx = c2.width * 0.5 + Math.sin(t * 0.2) * c2.width * 0.15;
+          const cy = c2.height * 0.4 + Math.cos(t * 0.15) * c2.height * 0.1;
+          const g1 = ctx2.createRadialGradient(
+            cx,
+            cy,
+            0,
+            cx,
+            cy,
+            c2.width * 0.5,
+          );
+          g1.addColorStop(0, "rgba(91,110,245,0.18)");
+          g1.addColorStop(0.5, "rgba(198,120,221,0.07)");
+          g1.addColorStop(1, "transparent");
+          ctx2.fillStyle = g1;
+          ctx2.fillRect(0, 0, c2.width, c2.height);
+
+          const cx2 = c2.width * 0.8 + Math.cos(t * 0.18) * c2.width * 0.1;
+          const cy2 = c2.height * 0.7;
+          const g2 = ctx2.createRadialGradient(
+            cx2,
+            cy2,
+            0,
+            cx2,
+            cy2,
+            c2.width * 0.4,
+          );
+          g2.addColorStop(0, "rgba(224,108,117,0.12)");
+          g2.addColorStop(1, "transparent");
+          ctx2.fillStyle = g2;
+          ctx2.fillRect(0, 0, c2.width, c2.height);
+        }
+
+        function loop(ts) {
+          const t = ts * 0.001;
+          drawNebula(t);
+
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.clearColor(0.024, 0.035, 0.07, 1);
+
+          gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+          gl.enableVertexAttribArray(aPOS);
+          gl.vertexAttribPointer(aPOS, 2, gl.FLOAT, false, 0, 0);
+
+          gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+          gl.enableVertexAttribArray(aSIZE);
+          gl.vertexAttribPointer(aSIZE, 1, gl.FLOAT, false, 0, 0);
+
+          gl.bindBuffer(gl.ARRAY_BUFFER, phaseBuf);
+          gl.enableVertexAttribArray(aPHASE);
+          gl.vertexAttribPointer(aPHASE, 1, gl.FLOAT, false, 0, 0);
+
+          gl.uniform1f(uTIME, t);
+          gl.uniform3f(uC1, 0.357, 0.431, 0.961);
+          gl.uniform3f(uC2, 0.776, 0.471, 0.867);
+          gl.drawArrays(gl.POINTS, 0, N);
+          requestAnimationFrame(loop);
+        }
+        gl.clearColor(0.024, 0.035, 0.07, 1);
+        requestAnimationFrame(loop);
+
+        function fallbackStars(c) {
+          const ctx = c.getContext("2d");
+          let stars = [];
+          function init() {
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+            stars = Array.from({ length: 180 }, () => ({
+              x: Math.random() * c.width,
+              y: Math.random() * c.height,
+              r: Math.random() * 1.5 + 0.3,
+              t: Math.random() * Math.PI * 2,
+              sp: 0.004 + Math.random() * 0.008,
+            }));
+          }
+          function draw() {
+            ctx.clearRect(0, 0, c.width, c.height);
+            const n = Date.now() / 1000;
+            stars.forEach((s) => {
+              const a = 0.3 + 0.7 * Math.abs(Math.sin(n * s.sp + s.t));
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(91,110,245,${a.toFixed(2)})`;
+              ctx.fill();
+            });
+            requestAnimationFrame(draw);
+          }
+          init();
+          draw();
+          window.addEventListener("resize", init);
+        }
+      })();
+
+      // ════════════ MODAL ════════════
+      const YOUTUBE_ID = "dQw4w9WgXcQ"; // Replace with your actual showreel YouTube ID
+
+      function openModal() {
+        const overlay = document.getElementById("modal-overlay");
+        const frame = document.getElementById("yt-frame");
+        frame.src = `https://www.youtube.com/embed/${YOUTUBE_ID}?autoplay=1&rel=0&modestbranding=1`;
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        const overlay = document.getElementById("modal-overlay");
+        const frame = document.getElementById("yt-frame");
+        frame.src = "";
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function handleOverlayClick(e) {
+        if (e.target === document.getElementById("modal-overlay")) closeModal();
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      // ════════════ DATA ════════════
+      const QUESTIONS = [
+        {
+          id: 1,
+          type: "fill",
+          section: "Часть I: Прилагательные",
+          words: [
+            "голубые",
+            "средневековой",
+            "большое",
+            "крупнейших",
+            "стройные",
+            "древний",
+          ],
+          template:
+            "[1] Ташкент небогат памятниками далекого прошлого: туристов не встретят [2] купола мавзолеев, [3] колонны минаретов, как в Самарканде. Но сохранился памятник [4] архитектуры — медресе Кукельдаш, самое [5] в Ташкенте и одно из [6] в Азии.",
+          answers: [
+            "Древний",
+            "голубые",
+            "стройные",
+            "средневековой",
+            "большое",
+            "крупнейших",
+          ],
+          explanation:
+            "Прилагательные согласуются с существительными по роду, числу и падежу.",
+        },
+        {
+          id: 2,
+          type: "fill",
+          section: null,
+          words: [
+            "хорошее",
+            "карие",
+            "взрослые",
+            "старшую",
+            "светлые",
+            "настоящие",
+          ],
+          template:
+            "На фотографии моя [1] сестра. У неё [2] глаза и [3] волосы. Мы [4] друзья. У неё всегда [5] настроение. Она замужем и у неё [6] дети.",
+          answers: [
+            "старшую",
+            "карие",
+            "светлые",
+            "настоящие",
+            "хорошее",
+            "взрослые",
+          ],
+        },
+        {
+          id: 3,
+          type: "fill",
+          section: null,
+          words: [
+            "любимых",
+            "бедного",
+            "французские",
+            "большая",
+            "семнадцатилетняя",
+            "неравного",
+          ],
+          template:
+            "В семье жила [1] девушка. Она читала [2] романы. Мечтала, что будет [3] любовь. Как героини [4] книг, была влюблена. Любила [5] офицера. Родители были против [6] брака.",
+          answers: [
+            "семнадцатилетняя",
+            "французские",
+            "большая",
+            "любимых",
+            "бедного",
+            "неравного",
+          ],
+        },
+        {
+          id: 4,
+          type: "fill",
+          section: null,
+          words: [
+            "английской",
+            "Академический",
+            "первый",
+            "Каракульском",
+            "Бухарской",
+            "первом",
+          ],
+          template:
+            "Я родилась в [1] районе [2] области. В 1998 году пошла в [3] класс. Поступила в [4] лицей Бухары. Учусь на [5] курсе факультета [6] филологии.",
+          answers: [
+            "Каракульском",
+            "Бухарской",
+            "первый",
+            "Академический",
+            "первом",
+            "английской",
+          ],
+        },
+        {
+          id: 5,
+          type: "fill",
+          section: null,
+          words: [
+            "животный",
+            "прекрасный",
+            "первобытным",
+            "растительный",
+            "Чаткальский",
+            "высокая",
+          ],
+          template:
+            "Богат [1] и [2] мир Узбекистана. Один из больших заповедников — [3]. Самая [4] точка — 3265 метров. Есть рисунки, сделанные [5] человеком. Заповедник — [6] уголок.",
+          answers: [
+            "животный",
+            "растительный",
+            "Чаткальский",
+            "высокая",
+            "первобытным",
+            "прекрасный",
+          ],
+        },
+        {
+          id: 6,
+          type: "fill",
+          section: null,
+          words: [
+            "добросовестный",
+            "настоящее",
+            "весеннего",
+            "светлый",
+            "праздничном",
+            "доброй",
+          ],
+          template:
+            "Навруз – [1] праздник весны. Отмечается в день [2] равноденствия. На [3] дастархане появлялись 7 предметов. В [4] время сложились свои ритуалы. По [5] традиции нужно встретиться с близкими. Все настраиваются на [6] труд.",
+          answers: [
+            "светлый",
+            "весеннего",
+            "праздничном",
+            "настоящее",
+            "доброй",
+            "добросовестный",
+          ],
+        },
+        {
+          id: 7,
+          type: "fill",
+          section: null,
+          words: [
+            "старшего",
+            "мёртвым",
+            "безоружный",
+            "огромный",
+            "высокое",
+            "осеннему",
+          ],
+          template:
+            "Шли по [1] лесу два товарища. У [2] было ружьё. Вдруг идёт [3] медведь. Товарищ влез на [4] дерево. [5] остался один. Он лёг и притворился [6].",
+          answers: [
+            "осеннему",
+            "старшего",
+            "огромный",
+            "высокое",
+            "Безоружный",
+            "мёртвым",
+          ],
+        },
+        {
+          id: 8,
+          type: "fill",
+          section: null,
+          words: [
+            "открытыми",
+            "младшая",
+            "двухэтажный",
+            "старый",
+            "втором",
+            "сильный",
+          ],
+          template:
+            "На окраине стоял [1] дом. На [2] этаже жили сестры, а на первом — [3] художник. Осенью [4] сестра заболела. Появился [5] кашель. Лежала с [6] глазами.",
+          answers: [
+            "двухэтажный",
+            "втором",
+            "старый",
+            "младшая",
+            "сильный",
+            "открытыми",
+          ],
+        },
+        {
+          id: 9,
+          type: "fill",
+          section: null,
+          words: [
+            "Обычные",
+            "незнакомый",
+            "плохое",
+            "приятное",
+            "добрый",
+            "обаятельный",
+          ],
+          template:
+            "Входит [1] человек. Говорит [2] слова: «Здравствуйте, [3] день». Оставит [4] впечатление. «[5] человек!» — говорят о нём. Умеет скрывать [6] настроение.",
+          answers: [
+            "незнакомый",
+            "Обычные",
+            "добрый",
+            "приятное",
+            "Обаятельный",
+            "плохое",
+          ],
+        },
+        {
+          id: 10,
+          type: "fill",
+          section: null,
+          words: [
+            "программирования",
+            "информационных",
+            "большой",
+            "дружные",
+            "небольшая",
+            "экономическом",
+          ],
+          template:
+            "Я учусь в университете [1] технологий на [2] факультете. Изучаю языки [3]. У нас [4] группа – 15 человек. Мы [5]. На [6] перемене идём обедать.",
+          answers: [
+            "информационных",
+            "экономическом",
+            "программирования",
+            "небольшая",
+            "дружные",
+            "большой",
+          ],
+        },
+        {
+          id: 11,
+          type: "fill",
+          section: null,
+          words: [
+            "профессиональной",
+            "интересная",
+            "другой",
+            "свободный",
+            "несерьёзное",
+            "популярные",
+          ],
+          template:
+            "У меня [1] работа. Думают, это [2] дело. Я играю [3] мелодии. Хорошо играть в [4] группе, но с [5] стороны, я [6] человек.",
+          answers: [
+            "интересная",
+            "несерьёзное",
+            "популярные",
+            "профессиональной",
+            "другой",
+            "свободный",
+          ],
+        },
+        {
+          id: 12,
+          type: "fill",
+          section: null,
+          words: [
+            "читальных",
+            "необходимой",
+            "учебных",
+            "учебные",
+            "большая",
+            "лекционные",
+          ],
+          template:
+            "В университете есть несколько [1] корпусов, [2] библиотека, два [3] зала. Располагаются [4] залы, кабинеты с [5] литературой, [6] лаборатории.",
+          answers: [
+            "учебных",
+            "большая",
+            "читальных",
+            "лекционные",
+            "необходимой",
+            "учебные",
+          ],
+        },
+        {
+          id: 13,
+          type: "fill",
+          section: null,
+          words: [
+            "наших",
+            "бухарском",
+            "древний",
+            "прекрасном",
+            "уникальное",
+            "правильный",
+          ],
+          template:
+            "В [1] парке есть мавзолей Самани. [2] памятник привлекает красотой. Представляет [3] куб. В [4] состоянии сохранилось до [5] дней. [6] строение под охраной.",
+          answers: [
+            "бухарском",
+            "Древний",
+            "правильный",
+            "прекрасном",
+            "наших",
+            "Уникальное",
+          ],
+        },
+        {
+          id: 14,
+          type: "fill",
+          section: null,
+          words: ["жёлтые", "разных", "разные", "весенний", "белые", "голубые"],
+          template:
+            "Первый [1] цветок? «Подснежники [2], как снег». «Первые цветы [3], как небо». «Цветы, [4], как солнце». В [5] местностях [6] цветы.",
+          answers: [
+            "весенний",
+            "белые",
+            "голубые",
+            "жёлтые",
+            "разных",
+            "разные",
+          ],
+        },
+        {
+          id: 15,
+          type: "fill",
+          section: null,
+          words: [
+            "крылатой",
+            "старшего",
+            "независимый",
+            "мирной",
+            "демократическое",
+            "узбекскую",
+          ],
+          template:
+            "Фраза, ставшая [1], звучит на [2] земле. Наша Родина — [3] Узбекистан, строит [4] государство. Впитал [5] культуру, уважение к людям [6] поколения.",
+          answers: [
+            "крылатой",
+            "мирной",
+            "независимый",
+            "демократическое",
+            "узбекскую",
+            "старшего",
+          ],
+        },
+        {
+          id: 16,
+          type: "mcq",
+          section: "Часть II: Правильный падеж",
+          question: "Я аккуратно пишу _____ (маркер).",
+          options: ["маркером", "маркера", "маркере", "маркеру"],
+          correct: 0,
+          explanation: "Творительный падеж (чем?).",
+        },
+        {
+          id: 17,
+          type: "mcq",
+          question: "Сегодня нет _____ (Мадина).",
+          options: ["Мадина", "Мадины", "Мадине", "Мадину"],
+          correct: 1,
+          explanation: "Родительный падеж (нет кого?).",
+        },
+        {
+          id: 18,
+          type: "mcq",
+          question: "Сколько _____ (вы) лет?",
+          options: ["вас", "вам", "вы", "вами"],
+          correct: 1,
+          explanation: "Дательный падеж (кому?).",
+        },
+        {
+          id: 19,
+          type: "mcq",
+          question: "Купила сумку в торговом _____ (центр).",
+          options: ["центра", "центру", "центре", "центром"],
+          correct: 2,
+          explanation: "Предложный падеж (где?).",
+        },
+        {
+          id: 20,
+          type: "mcq",
+          question: "Обсудили интересную _____ (рецензия).",
+          options: ["рецензию", "рецензии", "рецензией", "рецензия"],
+          correct: 0,
+          explanation: "Винительный падеж (что?).",
+        },
+        {
+          id: 21,
+          type: "mcq",
+          question: "Занимаюсь английским _____ (язык).",
+          options: ["языка", "языком", "языке", "языку"],
+          correct: 1,
+          explanation: "Творительный падеж (заниматься чем?).",
+        },
+        {
+          id: 22,
+          type: "mcq",
+          question: "Нет свободного _____ (время).",
+          options: ["время", "времени", "временем", "времену"],
+          correct: 1,
+          explanation: "Родительный падеж.",
+        },
+        {
+          id: 23,
+          type: "mcq",
+          question: "Готовятся к _____ (презентация).",
+          options: [
+            "презентацию",
+            "презентации",
+            "презентацией",
+            "презентация",
+          ],
+          correct: 1,
+          explanation: "Дательный падеж (к чему?).",
+        },
+        {
+          id: 24,
+          type: "mcq",
+          question: "Ученик знает _____ (правило).",
+          options: ["правило", "правилом", "правила", "правиле"],
+          correct: 0,
+          explanation: "Винительный падеж (что?).",
+        },
+        {
+          id: 25,
+          type: "mcq",
+          question: "Занятие в большой _____ (аудитория).",
+          options: ["аудиторию", "аудитории", "аудитория", "аудиторией"],
+          correct: 1,
+          explanation: "Предложный падеж (где?).",
+        },
+        {
+          id: 26,
+          type: "mcq",
+          question: "Нет _____ (книга), о которой говорил учитель.",
+          options: ["книга", "книге", "книги", "книгой"],
+          correct: 2,
+          explanation: "Родительный падеж (нет чего?).",
+        },
+        {
+          id: 27,
+          type: "mcq",
+          question: "Я позвоню _____ (друг).",
+          options: ["друга", "другу", "другом", "друге"],
+          correct: 1,
+          explanation: "Дательный падеж (кому?).",
+        },
+        {
+          id: 28,
+          type: "mcq",
+          question: "Мальчик с большим _____ (аппетит).",
+          options: ["аппетит", "аппетита", "аппетитом", "аппетите"],
+          correct: 2,
+          explanation: "Творительный падеж (с чем?).",
+        },
+        {
+          id: 29,
+          type: "mcq",
+          question: "Пойду в _____ (библиотека).",
+          options: ["библиотеки", "библиотеку", "библиотеке", "библиотекой"],
+          correct: 1,
+          explanation: "Винительный падеж (куда?).",
+        },
+        {
+          id: 30,
+          type: "mcq",
+          question: "Музей находится в _____ (центр).",
+          options: ["центре", "центру", "центра", "центром"],
+          correct: 0,
+          explanation: "Предложный падеж (где?).",
+        },
+        {
+          id: 31,
+          type: "mcq",
+          question: "Говорят о _____ (погода).",
+          options: ["погоду", "погодой", "погоде", "погода"],
+          correct: 2,
+          explanation: "Предложный падеж (о чём?).",
+        },
+        {
+          id: 32,
+          type: "mcq",
+          question: "Дождь с _____ (град).",
+          options: ["града", "граде", "градом", "граду"],
+          correct: 2,
+          explanation: "Творительный падеж (с чем?).",
+        },
+        {
+          id: 33,
+          type: "mcq",
+          question: "Птицы летают к _____ (дождь).",
+          options: ["дождя", "дождю", "дождём", "дожде"],
+          correct: 1,
+          explanation: "Дательный падеж (к чему?).",
+        },
+        {
+          id: 34,
+          type: "mcq",
+          question: "Мечтала стать _____ (врач).",
+          options: ["врача", "врачу", "врачом", "враче"],
+          correct: 2,
+          explanation: "Творительный падеж (стать кем?).",
+        },
+        {
+          id: 35,
+          type: "mcq",
+          question: "Видно всю _____ (улица).",
+          options: ["улицы", "улице", "улицу", "улицей"],
+          correct: 2,
+          explanation: "Винительный падеж (что?).",
+        },
+        {
+          id: 36,
+          type: "mcq",
+          question: "Подготовился к _____ (занятие).",
+          options: ["занятие", "занятия", "занятию", "занятием"],
+          correct: 2,
+          explanation: "Дательный падеж (к чему?).",
+        },
+        {
+          id: 37,
+          type: "mcq",
+          question: "Очки _____ (бабушка).",
+          options: ["бабушки", "бабушке", "бабушку", "бабушкой"],
+          correct: 0,
+          explanation: "Родительный падеж (чьи?).",
+        },
+        {
+          id: 38,
+          type: "mcq",
+          question: "Нашей _____ (бабушка) 80 лет.",
+          options: ["бабушка", "бабушки", "бабушке", "бабушку"],
+          correct: 2,
+          explanation: "Дательный падеж (кому?).",
+        },
+        {
+          id: 39,
+          type: "mcq",
+          question: "Родилась в 1939 _____ (год).",
+          options: ["год", "года", "году", "годом"],
+          correct: 2,
+          explanation: "В каком году? — Предложный падеж.",
+        },
+        {
+          id: 40,
+          type: "mcq",
+          question: "На _____ (ветка) чинары.",
+          options: ["ветку", "ветки", "ветке", "веткой"],
+          correct: 2,
+          explanation: "Предложный падеж (где?).",
+        },
+        {
+          id: 41,
+          type: "mcq",
+          question: "Подарил _____ (девушка).",
+          options: ["девушку", "девушке", "девушки", "девушкой"],
+          correct: 1,
+          explanation: "Дательный падеж (кому?).",
+        },
+        {
+          id: 42,
+          type: "mcq",
+          question: "Пальто моего _____ (отец).",
+          options: ["отец", "отцу", "отца", "отцом"],
+          correct: 2,
+          explanation: "Родительный падеж (кого?).",
+        },
+        {
+          id: 43,
+          type: "mcq",
+          question: "Стал _____ (инвалид).",
+          options: ["инвалида", "инвалиду", "инвалидом", "инвалиде"],
+          correct: 2,
+          explanation: "Творительный падеж (кем?).",
+        },
+        {
+          id: 44,
+          type: "mcq",
+          question: "Нет _____ (ручка).",
+          options: ["ручка", "ручки", "ручке", "ручку"],
+          correct: 1,
+          explanation: "Родительный падеж (нет чего?).",
+        },
+        {
+          id: 45,
+          type: "mcq",
+          question: "Отнесите _____ (куратор).",
+          options: ["куратор", "куратора", "куратору", "куратором"],
+          correct: 2,
+          explanation: "Дательный падеж (кому?).",
+        },
+        {
+          id: 46,
+          type: "mcq",
+          question: "В книжном _____ (шкаф).",
+          options: ["шкафа", "шкафу", "шкафом", "шкафе"],
+          correct: 1,
+          explanation: "Местный падеж (в шкафу).",
+        },
+        {
+          id: 47,
+          type: "mcq",
+          question: "Мало _____ (снег).",
+          options: ["снег", "снегу", "снега", "снегом"],
+          correct: 2,
+          explanation: "Родительный падеж (чего?).",
+        },
+        {
+          id: 48,
+          type: "mcq",
+          question: "Горжусь _____ (родители).",
+          options: ["родители", "родителей", "родителями", "родителям"],
+          correct: 2,
+          explanation: "Творительный падеж (кем?).",
+        },
+        {
+          id: 49,
+          type: "mcq",
+          question: "Посмотри в _____ (сумка).",
+          options: ["сумки", "сумку", "сумке", "сумкой"],
+          correct: 2,
+          explanation: "Предложный падеж (в чём?).",
+        },
+        {
+          id: 50,
+          type: "mcq",
+          question: "Подошла к _____ (окно).",
+          options: ["окна", "окне", "окну", "окном"],
+          correct: 2,
+          explanation: "Дательный падеж (к чему?).",
+        },
+        {
+          id: 51,
+          type: "mcq",
+          section: "Часть III: Спряжение глаголов",
+          question: "Мы _____ (изучать) языки.",
+          options: ["изучаем", "изучают", "изучаете", "изучаю"],
+          correct: 0,
+          explanation: "Мы → -ем.",
+        },
+        {
+          id: 52,
+          type: "mcq",
+          question: "Друг _____ (давать) уроки.",
+          options: ["даёт", "даём", "дают", "даёшь"],
+          correct: 0,
+          explanation: "Он → -ёт.",
+        },
+        {
+          id: 53,
+          type: "mcq",
+          question: "Я _____ (произносить) звук.",
+          options: ["произношу", "произносишь", "произносит", "произносим"],
+          correct: 0,
+          explanation: "Я → -у (чередование с/ш).",
+        },
+        {
+          id: 54,
+          type: "mcq",
+          question: "Вы не _____ (готовиться)?",
+          options: ["готовитесь", "готовятся", "готовлюсь", "готовимся"],
+          correct: 0,
+          explanation: "Вы → -итесь.",
+        },
+        {
+          id: 55,
+          type: "mcq",
+          question: "Ты не _____ (понимать).",
+          options: ["понимаешь", "понимает", "понимают", "понимаете"],
+          correct: 0,
+          explanation: "Ты → -ешь.",
+        },
+        {
+          id: 56,
+          type: "mcq",
+          question: "Друг _____ (выступать).",
+          options: ["выступает", "выступаю", "выступают", "выступаешь"],
+          correct: 0,
+          explanation: "Он → -ет.",
+        },
+        {
+          id: 57,
+          type: "mcq",
+          question: "Я вкусно _____ (готовить).",
+          options: ["готовлю", "готовишь", "готовит", "готовим"],
+          correct: 0,
+          explanation: "Я → -ю (в/вл).",
+        },
+        {
+          id: 58,
+          type: "mcq",
+          question: "Я _____ (проводить) время дома.",
+          options: ["провожу", "проводишь", "проводит", "проводим"],
+          correct: 0,
+          explanation: "Я → -у (д/ж).",
+        },
+        {
+          id: 59,
+          type: "mcq",
+          question: "Ты _____ (говорить)?",
+          options: ["говоришь", "говорит", "говорю", "говорим"],
+          correct: 0,
+          explanation: "Ты → -ишь.",
+        },
+        {
+          id: 60,
+          type: "mcq",
+          question: "Мы _____ (заниматься).",
+          options: ["занимаемся", "занимаются", "занимаюсь", "занимаетесь"],
+          correct: 0,
+          explanation: "Мы → -емся.",
+        },
+        {
+          id: 61,
+          type: "mcq",
+          question: "Я _____ (жить) в общежитии.",
+          options: ["живу", "живёшь", "живёт", "живём"],
+          correct: 0,
+          explanation: "Я → живу.",
+        },
+        {
+          id: 62,
+          type: "mcq",
+          question: "Мы _____ (переводить) тексты.",
+          options: ["переводим", "переводите", "переводят", "перевожу"],
+          correct: 0,
+          explanation: "Мы → -им.",
+        },
+        {
+          id: 63,
+          type: "mcq",
+          question: "Преподаватель _____ (задавать).",
+          options: ["задаёт", "задают", "задаём", "задаёшь"],
+          correct: 0,
+          explanation: "Он → -ёт.",
+        },
+        {
+          id: 64,
+          type: "mcq",
+          question: "Родители _____ (надеяться).",
+          options: ["надеются", "надеемся", "надеешься", "надеюсь"],
+          correct: 0,
+          explanation: "Они → -ются.",
+        },
+        {
+          id: 65,
+          type: "mcq",
+          question: "Люди часто _____ (улыбаться).",
+          options: ["улыбаются", "улыбается", "улыбаюсь", "улыбаемся"],
+          correct: 0,
+          explanation: "Они → -ются.",
+        },
+        {
+          id: 66,
+          type: "mcq",
+          question: "Я _____ (готовить) ужин.",
+          options: ["готовлю", "готовишь", "готовит", "готовим"],
+          correct: 0,
+          explanation: "Я → -ю.",
+        },
+        {
+          id: 67,
+          type: "mcq",
+          question: "Мы _____ (ходить) в театр.",
+          options: ["ходим", "ходят", "хожу", "ходите"],
+          correct: 0,
+          explanation: "Мы → -им.",
+        },
+        {
+          id: 68,
+          type: "mcq",
+          question: "Он _____ (идти) к репетитору.",
+          options: ["идёт", "идут", "иду", "идём"],
+          correct: 0,
+          explanation: "Он → идёт.",
+        },
+        {
+          id: 69,
+          type: "mcq",
+          question: "Я _____ (сидеть) дома.",
+          options: ["сижу", "сидишь", "сидим", "сидит"],
+          correct: 0,
+          explanation: "Я → сижу.",
+        },
+        {
+          id: 70,
+          type: "mcq",
+          question: "Он _____ (брать) лекарства.",
+          options: ["берёт", "берут", "беру", "берёшь"],
+          correct: 0,
+          explanation: "Он → берёт.",
+        },
+        {
+          id: 71,
+          type: "mcq",
+          question: "Они _____ (печь) торт.",
+          options: ["пекут", "печёт", "пеку", "печём"],
+          correct: 0,
+          explanation: "Они → пекут.",
+        },
+        {
+          id: 72,
+          type: "mcq",
+          question: "Мы _____ (пить) чай.",
+          options: ["пьём", "пьют", "пью", "пьёшь"],
+          correct: 0,
+          explanation: "Мы → пьём.",
+        },
+        {
+          id: 73,
+          type: "mcq",
+          question: "Я _____ (вставать) в 6 утра.",
+          options: ["встаю", "встаёшь", "встаёт", "встаём"],
+          correct: 0,
+          explanation: "Я → встаю.",
+        },
+        {
+          id: 74,
+          type: "mcq",
+          question: "Вы _____ (посещать)?",
+          options: ["посещаете", "посещают", "посещаем", "посещаешь"],
+          correct: 0,
+          explanation: "Вы → посещаете.",
+        },
+        {
+          id: 75,
+          type: "mcq",
+          question: "Я _____ (приходить) в 8.",
+          options: ["прихожу", "приходишь", "приходит", "приходим"],
+          correct: 0,
+          explanation: "Я → прихожу.",
+        },
+        {
+          id: 76,
+          type: "mcq",
+          question: "Мы _____ (сдавать) экзамен.",
+          options: ["сдаём", "сдают", "сдаю", "сдаёте"],
+          correct: 0,
+          explanation: "Мы → сдаём.",
+        },
+        {
+          id: 77,
+          type: "mcq",
+          question: "Все _____ (читать).",
+          options: ["читают", "читает", "читаем", "читаешь"],
+          correct: 0,
+          explanation: "Все → читают.",
+        },
+        {
+          id: 78,
+          type: "mcq",
+          question: "Он _____ (думать).",
+          options: ["думает", "думают", "думаем", "думаешь"],
+          correct: 0,
+          explanation: "Он → думает.",
+        },
+        {
+          id: 79,
+          type: "mcq",
+          question: "Студенты _____ (готовиться).",
+          options: ["готовятся", "готовимся", "готовишься", "готовитесь"],
+          correct: 0,
+          explanation: "Они → готовятся.",
+        },
+        {
+          id: 80,
+          type: "mcq",
+          question: "Ты _____ (собираться) поехать?",
+          options: ["собираешься", "собирается", "собираются", "собираюсь"],
+          correct: 0,
+          explanation: "Ты → собираешься.",
+        },
+        ...[
+          {
+            q: "Когда пришла осень, __________________",
+            ex: "Когда пришла осень, дни стали короче, а на улице начались проливные дожди.",
+          },
+          {
+            q: "Вчера преподаватель сказал, что __________________",
+            ex: "Вчера преподаватель сказал, что на следующей неделе у нас будет контрольная работа.",
+          },
+          {
+            q: "Мать хочет, чтобы __________________",
+            ex: "Мать хочет, чтобы я успешно закончил университет и нашел хорошую работу.",
+          },
+          {
+            q: "Если мама задержится на работе, __________________",
+            ex: "Если мама задержится на работе, я сам приготовлю ужин для всей семьи.",
+          },
+          {
+            q: "Сегодня ко мне придёт товарищ, который __________________",
+            ex: "Сегодня ко мне придёт товарищ, который учится со мной в одной группе.",
+          },
+          {
+            q: "Я пришёл к тебе, чтобы __________________",
+            ex: "Я пришёл к тебе, чтобы вместе подготовиться к завтрашнему экзамену.",
+          },
+          {
+            q: "Я поступил в университет, потому что __________________",
+            ex: "Я поступил в университет, потому что с детства хотел стать IT-специалистом.",
+          },
+          {
+            q: "Для того чтобы сдать экзамены на отлично, __________________",
+            ex: "Для того чтобы сдать экзамены на отлично, нужно заниматься каждый день.",
+          },
+          {
+            q: "Мне нравятся фильмы, в которых __________________",
+            ex: "Мне нравятся фильмы, в которых есть глубокий смысл и непредсказуемый сюжет.",
+          },
+          {
+            q: "Я помню день, когда __________________",
+            ex: "Я помню день, когда я впервые написал свою собственную программу.",
+          },
+          {
+            q: "Чтобы не испортить зрение, __________________",
+            ex: "Чтобы не испортить зрение, необходимо делать перерывы при работе за компьютером.",
+          },
+          {
+            q: "Студентка не пришла на собрание, так как __________________",
+            ex: "Студентка не пришла на собрание, так как сильно заболела.",
+          },
+          {
+            q: "Мы договорились встретиться там, где __________________",
+            ex: "Мы договорились встретиться там, где обычно пьем кофе после пар.",
+          },
+          {
+            q: "Нигора забыла зонтик, поэтому __________________",
+            ex: "Нигора забыла зонтик, поэтому промокла до нитки под дождем.",
+          },
+          {
+            q: "Я вышел на той остановке, где __________________",
+            ex: "Я вышел на той остановке, где находится наш спортивный комплекс.",
+          },
+          {
+            q: "Преподаватель объяснил студентам, как __________________",
+            ex: "Преподаватель объяснил студентам, как правильно решать такие уравнения.",
+          },
+          {
+            q: "Было уже поздно, когда __________________",
+            ex: "Было уже поздно, когда мы закончили работу над проектом.",
+          },
+          {
+            q: "Вы так смотрите на меня, как будто __________________",
+            ex: "Вы так смотрите на меня, как будто мы с вами давно знакомы.",
+          },
+          {
+            q: "Куратор требует, чтобы __________________",
+            ex: "Куратор требует, чтобы все студенты вовремя сдавали курсовые работы.",
+          },
+          {
+            q: "Дети побежали туда, где __________________",
+            ex: "Дети побежали туда, где началось яркое цирковое представление.",
+          },
+        ].map((item, i) => ({
+          id: 81 + i,
+          type: "continue",
+          isWrite: true,
+          section: i === 0 ? "📝 Часть IV: Продолжите предложение" : null,
+          question: item.q,
+          hint: "Допишите предложение так, чтобы сохранился смысл.",
+          example: item.ex,
+        })),
+        ...[
+          "«Книга — лучший друг» (расскажите о значении книг в вашей жизни).",
+          "«Мой университет» (опишите ваш ВУЗ, факультет и атмосферу).",
+          "«Моя будущая профессия» (почему вы выбрали эту специальность).",
+          "«Моя студенческая жизнь» (как проходят ваши будни).",
+          "«Традиции и обычаи узбекского народа» (расскажите о любимом обычае).",
+          "«Моя Родина — Узбекистан» (чем вы гордитесь в своей стране).",
+          "«Информационные технологии в нашей жизни» (влияние IT на общество).",
+          "«Жизнь замечательных людей» (расскажите о великом человеке).",
+          "«Россия: история, литература, культура» (что вы знаете о культуре РФ).",
+          "«Человек и природа» (экологические проблемы и их решения).",
+          "«В мире искусства» (ваше отношение к музыке, кино или живописи).",
+          "«Великие ученые Узбекистана» (Аль-Хорезми, Беруни или другие).",
+          "«Спорт и здоровье» (важность физической активности).",
+          "«Мой любимый город» (опишите город, который вы любите).",
+          "«Роль иностранных языков в современном мире».",
+          "«Путешествия и их значение для человека».",
+          "«Интернет: польза и вред».",
+          "«Семья и семейные ценности в моей жизни».",
+          "«Мое хобби и свободное время».",
+          "«Каким я вижу свое будущее через 10 лет».",
+        ].map((topic, i) => ({
+          id: 101 + i,
+          type: "essay",
+          isWrite: true,
+          section: i === 0 ? "🌌 Часть V: Эссе с умной проверкой" : null,
+          question: `Напишите текст на тему: <strong>${topic}</strong>`,
+          hint: "Текст должен содержать минимум 12–14 полных предложений.",
+          example:
+            "Следите за пунктуацией и смысловой структурой (вступление, аргументы, вывод).",
+        })),
+      ];
+
+      // ════════════ ROUTER ════════════
+      function handleRoute() {
+        const hash = window.location.hash || "#tests";
+        document
+          .querySelectorAll(".nav-tab")
+          .forEach((t) => t.classList.remove("active"));
+        const tab = document.querySelector(`.nav-tab[href="${hash}"]`);
+        if (tab) tab.classList.add("active");
+        document
+          .querySelectorAll(".page-view")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .getElementById(hash === "#writing" ? "page-writing" : "page-tests")
+          .classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.addEventListener("hashchange", handleRoute);
+
+      // ════════════ BUILD ════════════
+      let testCorrect = 0,
+        testAnswered = 0,
+        writeCompleted = 0;
+      const answered = {};
+
+      function buildApp() {
+        const pt = document.getElementById("page-tests");
+        const pw = document.getElementById("page-writing");
+        pt.innerHTML = "";
+        pw.innerHTML = "";
+        QUESTIONS.forEach((q) => {
+          const container = q.isWrite ? pw : pt;
+          if (q.section)
+            container.insertAdjacentHTML(
+              "beforeend",
+              `<div class="section-header"><h2>${q.section}</h2><span class="line"></span></div>`,
+            );
+          const card = document.createElement("div");
+          card.className = "q-card";
+          card.id = "card-" + q.id;
+          let inner = `<div class="q-num">Вопрос ${q.id}</div>`;
+          if (q.type === "fill") inner += buildFill(q);
+          if (q.type === "mcq") inner += buildMCQ(q);
+          if (q.type === "continue") inner += buildContinue(q);
+          if (q.type === "essay") inner += buildEssay(q);
+          card.innerHTML = inner;
+          container.appendChild(card);
+        });
+        handleRoute();
+      }
+
+      function buildFill(q) {
+        const chips = q.words
+          .map(
+            (w) =>
+              `<span class="word-chip" id="chip-${q.id}-${encodeURI(w)}" onclick="selectChip(${q.id},'${w.replace(/'/g, "\\'")}')">${w}</span>`,
+          )
+          .join("");
+        const tmpl = q.template.replace(
+          /\[(\d+)\]/g,
+          (_, num) =>
+            `<span class="fill-slot" id="slot-${q.id}-${num}" onclick="clickSlot(${q.id},${num})" data-val="">______</span>`,
+        );
+        return `<div class="word-bank" id="bank-${q.id}">${chips}</div>
+    <div class="sentence-wrap">${tmpl}</div>
+    <div class="btn-group">
+      <button class="check-btn" onclick="checkFill(${q.id})">Проверить</button>
+      <button class="reset-btn" onclick="resetFill(${q.id})">↺ Сбросить</button>
+    </div>
+    <div class="explanation" id="expl-${q.id}"><div class="expl-label">💡 Правило</div><span id="expl-text-${q.id}"></span></div>`;
+      }
+      function buildMCQ(q) {
+        const letters = ["А", "Б", "В", "Г"];
+        const opts = q.options
+          .map(
+            (o, i) =>
+              `<div class="opt" id="opt-${q.id}-${i}" onclick="selectOpt(${q.id},${i})"><span class="opt-letter">${letters[i]}</span><span>${o}</span></div>`,
+          )
+          .join("");
+        return `<div class="q-text">${q.question}</div><div class="options">${opts}</div>
+    <div class="explanation" id="expl-${q.id}"><div class="expl-label">💡 Правило</div>${q.explanation}</div>`;
+      }
+      function buildContinue(q) {
+        return `<div class="q-text">${q.question}</div>
+    <textarea class="write-area small" id="write-${q.id}" placeholder="Продолжите предложение..."></textarea>
+    <div class="write-hint">📌 ${q.hint}</div>
+    <button class="check-btn btn-write" style="margin-top:14px" onclick="submitContinue(${q.id})">Готово</button>
+    <div class="explanation" id="expl-${q.id}"><div class="expl-label">✅ Идеальный вариант</div>${q.example}</div>`;
+      }
+      function buildEssay(q) {
+        return `<div class="q-text">${q.question}</div>
+    <textarea class="write-area large" id="write-${q.id}" placeholder="Начните писать ваш текст (минимум 12 предложений)..."></textarea>
+    <div class="write-hint">📌 ${q.hint}</div>
+    <div class="feedback-box" id="feedback-${q.id}"></div>
+    <button class="check-btn btn-write" style="margin-top:14px" onclick="submitEssay(${q.id})">Проанализировать текст</button>
+    <div class="explanation" id="expl-${q.id}"><div class="expl-label">📋 Самопроверка</div>${q.example}</div>`;
+      }
+
+      // FILL LOGIC
+      let selectedChip = null;
+      function selectChip(qid, word) {
+        document
+          .getElementById(`bank-${qid}`)
+          .querySelectorAll(".word-chip")
+          .forEach((c) => c.classList.remove("selected"));
+        selectedChip = { qid, word };
+        const chip = document.getElementById(`chip-${qid}-${encodeURI(word)}`);
+        if (chip) chip.classList.add("selected");
+      }
+      function clickSlot(qid, slotNum) {
+        const slot = document.getElementById(`slot-${qid}-${slotNum}`);
+        if (!slot) return;
+        if (!selectedChip || selectedChip.qid !== qid) {
+          if (slot.dataset.val) {
+            const oldWord = slot.dataset.val;
+            slot.textContent = "______";
+            slot.dataset.val = "";
+            slot.classList.remove("filled");
+            const chip = document.getElementById(
+              `chip-${qid}-${encodeURI(oldWord)}`,
+            );
+            if (chip) chip.classList.remove("used");
+          }
+          return;
+        }
+        const { word } = selectedChip;
+        if (slot.dataset.val) {
+          const old = slot.dataset.val;
+          const oldChip = document.getElementById(
+            `chip-${qid}-${encodeURI(old)}`,
+          );
+          if (oldChip) oldChip.classList.remove("used");
+        }
+        slot.textContent = word;
+        slot.dataset.val = word;
+        slot.classList.add("filled");
+        const chip = document.getElementById(`chip-${qid}-${encodeURI(word)}`);
+        if (chip) {
+          chip.classList.remove("selected");
+          chip.classList.add("used");
+        }
+        selectedChip = null;
+      }
+      function checkFill(qid) {
+        const q = QUESTIONS.find((x) => x.id === qid);
+        let allOk = true;
+        for (let i = 1; i <= q.answers.length; i++) {
+          const slot = document.getElementById(`slot-${qid}-${i}`);
+          if (!slot) continue;
+          const val = slot.dataset.val.trim().toLowerCase();
+          const ans = q.answers[i - 1].trim().toLowerCase();
+          slot.className =
+            val === ans ? "fill-slot correct-slot" : "fill-slot wrong-slot";
+          if (val !== ans) allOk = false;
+        }
+        if (q.explanation) {
+          document.getElementById(`expl-text-${qid}`).textContent =
+            q.explanation;
+          document.getElementById(`expl-${qid}`).classList.add("show");
+        }
+        if (!answered[qid]) {
+          answered[qid] = true;
+          testAnswered++;
+          if (allOk) testCorrect++;
+          updateScore();
+        }
+      }
+      function resetFill(qid) {
+        const q = QUESTIONS.find((x) => x.id === qid);
+        for (let i = 1; i <= q.answers.length; i++) {
+          const slot = document.getElementById(`slot-${qid}-${i}`);
+          if (slot) {
+            slot.textContent = "______";
+            slot.dataset.val = "";
+            slot.className = "fill-slot";
+          }
+        }
+        q.words.forEach((w) => {
+          const chip = document.getElementById(`chip-${qid}-${encodeURI(w)}`);
+          if (chip) chip.classList.remove("used", "selected");
+        });
+        selectedChip = null;
+      }
+      function selectOpt(qid, idx) {
+        if (answered[qid]) return;
+        const q = QUESTIONS.find((x) => x.id === qid);
+        answered[qid] = true;
+        testAnswered++;
+        for (let i = 0; i < q.options.length; i++) {
+          const el = document.getElementById(`opt-${qid}-${i}`);
+          el.classList.add("locked");
+          if (i === q.correct) el.classList.add("correct-opt");
+          else if (i === idx && i !== q.correct) el.classList.add("wrong-opt");
+        }
+        if (idx === q.correct) testCorrect++;
+        updateScore();
+        document.getElementById(`expl-${qid}`).classList.add("show");
+      }
+      function submitContinue(qid) {
+        const ta = document.getElementById(`write-${qid}`);
+        if (ta.value.trim().length < 3) {
+          ta.style.borderColor = "var(--wrong)";
+          return;
+        }
+        if (!answered[qid]) {
+          answered[qid] = true;
+          writeCompleted++;
+          updateScore();
+        }
+        document.getElementById(`expl-${qid}`).classList.add("show");
+        ta.disabled = true;
+        ta.style.borderColor = "rgba(91,110,245,0.4)";
+      }
+      function submitEssay(qid) {
+        const ta = document.getElementById(`write-${qid}`);
+        const text = ta.value.trim();
+        const fb = document.getElementById(`feedback-${qid}`);
+        if (text.length < 10) {
+          ta.style.borderColor = "var(--wrong)";
+          return;
+        }
+        const sentences = text
+          .split(/[.!?]+/)
+          .filter((s) => s.trim().length > 0);
+        const sc = sentences.length;
+        const errors = [];
+        if (text.match(/,[^\s]/))
+          errors.push("После запятой отсутствует пробел.");
+        if (text.match(/^[а-яё]/))
+          errors.push("Текст начинается с маленькой буквы.");
+        if (text.match(/\s{2,}/)) errors.push("Лишние пробелы в тексте.");
+        let msg = "",
+          color = "";
+        if (sc < 12) {
+          msg = `⚠️ В тексте всего <strong>${sc} предложений</strong> (нужно 12–14).<br>`;
+          color = "var(--gold)";
+        } else {
+          msg = `✅ Отличный объём: <strong>${sc} предложений</strong>.<br>`;
+          color = "var(--correct)";
+        }
+        if (errors.length > 0) {
+          msg +=
+            `<br>🔴 <strong>Недочёты:</strong><ul style="margin:6px 0 0 18px">` +
+            errors.map((e) => `<li>${e}</li>`).join("") +
+            `</ul>`;
+          color = "var(--rose)";
+        } else {
+          msg += `<br>🟢 <strong>Ошибок пунктуации не найдено!</strong>`;
+        }
+        fb.innerHTML = msg;
+        fb.style.background =
+          color === "var(--correct)"
+            ? "var(--correct-bg)"
+            : "rgba(224,108,117,0.07)";
+        fb.style.borderLeft = `3px solid ${color}`;
+        fb.style.display = "block";
+        if (!answered[qid]) {
+          answered[qid] = true;
+          writeCompleted++;
+          updateScore();
+        }
+        document.getElementById(`expl-${qid}`).classList.add("show");
+      }
+      function updateScore() {
+        document.getElementById("test-score").textContent = testCorrect;
+        document.getElementById("write-score").textContent = writeCompleted;
+        const total = testAnswered + writeCompleted;
+        document.getElementById("prog-bar").style.width =
+          Math.round((total / 120) * 100) + "%";
+      }
+      function submitAll() {
+        document.getElementById("final-test-score").textContent = testCorrect;
+        document.getElementById("final-write-score").textContent =
+          writeCompleted;
+        let msg = "";
+        if (testCorrect >= 72) msg = "🌟 Отличные знания грамматики!";
+        else if (testCorrect >= 56)
+          msg = "👍 Хорошая работа, грамматика на уровне.";
+        else msg = "📚 Стоит повторить правила склонения и спряжения.";
+        if (writeCompleted === 40)
+          msg += "<br><br>✍️ Вы выполнили все письменные задания! Молодец!";
+        else if (writeCompleted > 0)
+          msg += `<br><br>✍️ Выполнено ${writeCompleted} из 40 письменных заданий.`;
+        else msg += "<br><br>⚠️ Письменная часть пропущена.";
+        document.getElementById("final-msg").innerHTML = msg;
+        const fs = document.getElementById("final-section");
+        fs.classList.add("show");
+        fs.scrollIntoView({ behavior: "smooth" });
+      }
+
+      buildApp();
+    </script>
+    <script>
+      // Disable right click
+      document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+      });
+
+      // Disable text selection
+      document.addEventListener("selectstart", (e) => {
+        e.preventDefault();
+      });
+
+      // Disable drag
+      document.addEventListener("dragstart", (e) => {
+        e.preventDefault();
+      });
+
+      // Block keyboard shortcuts
+      document.addEventListener("keydown", function (e) {
+        // F12
+        if (e.key === "F12") {
+          e.preventDefault();
+          return false;
+        }
+
+        // Ctrl+Shift+I
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "i") {
+          e.preventDefault();
+          return false;
+        }
+
+        // Ctrl+Shift+J
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "j") {
+          e.preventDefault();
+          return false;
+        }
+
+        // Ctrl+Shift+C
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "c") {
+          e.preventDefault();
+          return false;
+        }
+
+        // Ctrl+U
+        if (e.ctrlKey && e.key.toLowerCase() === "u") {
+          e.preventDefault();
+          return false;
+        }
+
+        // Ctrl+S
+        if (e.ctrlKey && e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          return false;
+        }
+
+        // Ctrl+C
+        if (e.ctrlKey && e.key.toLowerCase() === "c") {
+          e.preventDefault();
+          return false;
+        }
+      });
+
+      // Detect DevTools
+      setInterval(() => {
+        const devtools =
+          window.outerWidth - window.innerWidth > 160 ||
+          window.outerHeight - window.innerHeight > 160;
+
+        if (devtools) {
+          document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          background:#0b1020;
+          color:white;
+          font-family:sans-serif;
+          flex-direction:column;
+        ">
+          <h1>⚠ Developer Tools Detected</h1>
+          <p>Access restricted.</p>
+        </div>
+      `;
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
